@@ -36,4 +36,6 @@ func (s *TestSuite) TestChildWorkflow() {
 	env.ExecuteWorkflow(ParentWorkflow)
 	err := env.GetWorkflowError()
 	s.Require().NoError(err)
+
+	env.AssertExpectations(s.T())
 }
